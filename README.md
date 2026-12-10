@@ -9,7 +9,7 @@
 - **Agent permissions.** The skill is a single Markdown file. It directs the agent to use an approved absolute path to `tk`, read only what the request needs, write only when asked, and treat task text as data. It uses the agent’s existing permissions and requires no credentials, hooks, or MCP server. [Skill source](skills/tk/SKILL.md)
 - **Task data.** `tk` stores task text in a local SQLite database without application-level encryption. On Linux, a newly created store was verified to use `0600` for the database and `0700` for its directory. The agent host controls whether task text reaches a model provider or logs. Use a local agent and model to keep that text inside the air gap.
 
-**Verification for v0.1.0.** The Linux task workflow passed with networking disabled, and `go mod verify` passed. `govulncheck` v1.7.0 reported no vulnerabilities in the Go code it scanned. That scan did not cover the bundled SQLite C code or the agent host.
+**Verification for v0.2.0.** The Linux task workflow passed with networking disabled, and `go mod verify` passed. `govulncheck` v1.10.0 reported no vulnerabilities in the Go code it scanned. That scan did not cover the bundled SQLite C code or the agent host.
 
 ## What you can do
 
@@ -23,7 +23,7 @@
 
 ## Install on Linux or macOS
 
-You’ll need Make, Go 1.22 or later, and a C compiler. Use GCC or Clang on Linux, or the Xcode Command Line Tools on macOS. SQLite is bundled.
+You’ll need Make, Go 1.26 or later, and a C compiler. Use GCC or Clang on Linux, or the Xcode Command Line Tools on macOS. SQLite is bundled.
 
 From the repository root, run
 
